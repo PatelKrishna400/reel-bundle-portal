@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Profile — Digital Store</title>
+  <link rel="stylesheet" href="profile.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Minimal Header — Back to Home via Heading Logo -->
+    <header class="top-header">
+      <a href="../home/home.html" class="back-btn" aria-label="Back to Home">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+          <path d="M15 18l-6-6 6-6"></path>
+        </svg>
+      </a>
+
+      <a href="../home/home.html" class="brand-logo" aria-label="Go to Home Page">
+        <span class="logo-mark" id="logoMark">P</span>
+        <span class="logo-text">
+          <strong id="storeName">Pixora</strong>
+          <small>Profile</small>
+        </span>
+      </a>
+
+      <span class="header-spacer"></span>
+    </header>
+
+    <main class="profile-content">
+      <!-- Profile Summary Card -->
+      <section class="profile-card">
+        <div class="avatar" id="ownerAvatar">S</div>
+        <div class="profile-info">
+          <h1 id="ownerName">Store Owner</h1>
+          <p class="handle" id="ownerHandle">@owner</p>
+          <p class="bio" id="ownerBio">Digital products store.</p>
+        </div>
+      </section>
+
+      <!-- Store Info -->
+      <section class="tab-panel" aria-label="Store information">
+        <div class="suggestion-form">
+          <div class="info-row">
+            <span>Store Name</span>
+            <strong id="infoStoreName">Pixora</strong>
+          </div>
+          <div class="info-row">
+            <span>Total Products</span>
+            <strong id="infoProductCount">0</strong>
+          </div>
+          <div class="info-row">
+            <span>Support Email</span>
+            <strong id="infoEmail">-</strong>
+          </div>
+        </div>
+
+        <a href="../home/home.html" class="home-link-btn">Browse Digital Store</a>
+      </section>
+    </main>
+  </div>
+
+  <script src="../data/admin-data.js"></script>
+  <script src="profile.js"></script>
+</body>
+</html>

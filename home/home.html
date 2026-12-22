@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+  <title>Pixora — Digital Store</title>
+  <link rel="stylesheet" href="home.css">
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Heading Logo Only (No Menu Bar) — Click Logo to Open Profile Page -->
+    <header class="top-header">
+      <a href="../profile/profile.html" class="brand-logo" aria-label="Open Profile Page">
+        <span class="logo-mark" id="logoMark">P</span>
+        <span class="logo-text">
+          <strong id="storeName">Pixora</strong>
+          <small id="storeTagline">Digital Store</small>
+        </span>
+      </a>
+    </header>
+
+    <main class="store-content">
+      <!-- Search Bar + Filter Button -->
+      <section class="search-row" aria-label="Search and filter products">
+        <div class="search-box">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+          <input
+            type="search"
+            id="searchInput"
+            placeholder="Search templates, UI kits, presets..."
+            autocomplete="off"
+          >
+          <button type="button" id="clearSearchBtn" class="clear-btn hidden" aria-label="Clear search">
+            &times;
+          </button>
+        </div>
+
+        <button type="button" id="filterToggleBtn" class="filter-btn" aria-label="Open filters" aria-expanded="false">
+          <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M7 12h10M10 18h4"></path>
+          </svg>
+          <span class="filter-dot hidden" id="filterDot"></span>
+        </button>
+      </section>
+
+      <!-- Collapsible Filter Panel -->
+      <section id="filterPanel" class="filter-panel hidden" aria-label="Filter options">
+        <div class="filter-group">
+          <span class="filter-label">Sort by</span>
+          <div class="filter-chips" id="sortFilterChips">
+            <button type="button" class="chip active" data-sort="popular">Popular</button>
+            <button type="button" class="chip" data-sort="newest">Newest</button>
+          </div>
+        </div>
+
+        <div class="filter-actions">
+          <button type="button" id="resetFiltersBtn" class="text-btn">Reset filters</button>
+          <button type="button" id="applyFiltersBtn" class="apply-btn">Done</button>
+        </div>
+      </section>
+
+      <!-- Horizontal Category Pills -->
+      <section class="categories-strip" id="categoryList" aria-label="Categories">
+        <!-- Rendered by home.js from admin data -->
+      </section>
+
+      <!-- Results Summary -->
+      <div class="results-bar">
+        <span id="resultsCount">0 items</span>
+        <span id="activeFilterLabel" class="active-label"></span>
+      </div>
+
+      <!-- Product Grid -->
+      <section class="product-grid" id="productGrid" aria-live="polite">
+        <!-- Rendered by home.js from admin data -->
+      </section>
+
+      <!-- Empty State -->
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.35-4.35"></path>
+          </svg>
+        </div>
+        <h3>No products found</h3>
+        <p>Try a different keyword or reset your filters.</p>
+        <button type="button" id="emptyResetBtn" class="open-btn empty-reset">Show all items</button>
+      </div>
+    </main>
+  </div>
+
+  <script src="../data/admin-data.js"></script>
+  <script src="home.js"></script>
+</body>
+</html>
