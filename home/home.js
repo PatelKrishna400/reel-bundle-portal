@@ -124,12 +124,14 @@
     }
 
     emptyState.classList.add("hidden");
+    const viewsMap = getItemViews();
     productGrid.innerHTML = items
       .map((item) => {
         const badgeHtml = item.badge
           ? `<span class="card-badge free">${escapeHtml(item.badge)}</span>`
           : "";
         const photoUrl = item.photo || "https://placehold.co/600x450/f8f9fc/6b7280?text=No+Image";
+        const viewCount = Number(viewsMap[item.id]) || 0;
 
         return `
           <article class="product-card">
@@ -140,11 +142,17 @@
             <div class="card-body">
               <div class="card-meta">
                 <span class="card-category">${escapeHtml(item.category || "Item")}</span>
-                <span class="card-price free">Free</span>
+                <span class="card-views" data-view-id="${escapeHtml(item.id)}" title="${viewCount} views">
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                  <span class="view-num">${viewCount}</span>
+                </span>
               </div>
               <h2 class="card-title">${escapeHtml(item.title)}</h2>
               <p class="card-desc">${escapeHtml(item.description || "")}</p>
-              <a class="open-btn" href="${escapeHtml(item.link || "#")}" target="_blank" rel="noopener noreferrer">
+              <a class="open-btn" data-item-id="${escapeHtml(item.id)}" href="${escapeHtml(item.link || "#")}" target="_blank" rel="noopener noreferrer">
                 <span>Open</span>
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
                   <path d="M7 17 17 7M7 7h10v10"></path>
@@ -220,15 +228,32 @@
   resetFiltersBtn.addEventListener("click", resetAllFilters);
   emptyResetBtn.addEventListener("click", resetAllFilters);
 
+  // Increment individual view count on Open button click
+  productGrid.addEventListener("click", (e) => {
+    const btn = e.target.closest(".open-btn");
+    if (!btn) return;
+    const itemId = btn.dataset.itemId;
+    if (!itemId) return;
+    const nextCount = incrementItemView(itemId);
+    const numEl = productGrid.querySelector(`[data-view-id="${itemId}"] .view-num`);
+    if (numEl) numEl.textContent = nextCount;
+  });
+
   // Real-time cross-tab sync
   window.addEventListener("storage", (e) => {
     if (
       e.key === STORAGE_KEYS.items ||
-      e.key === STORAGE_KEYS.store
+      e.key === STORAGE_KEYS.store ||
+      e.key === STORAGE_KEYS.views
     ) {
       syncData();
     }
   });
+
+  // Real-time Firebase sync
+  if (typeof subscribeFirebaseData === "function") {
+    subscribeFirebaseData(syncData);
+  }
 
   // Initial render
   syncData();

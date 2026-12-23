@@ -24,5 +24,10 @@
     }
   });
 
+  // Real-time Firebase sync
+  if (typeof subscribeFirebaseData === "function") {
+    subscribeFirebaseData(renderStoreHeader);
+  }
+
   renderStoreHeader();
 })();
