@@ -75,7 +75,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1574717024653-61fd2cf4d44d?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/4k-reels-bundle.jpg",
     link: "https://filespay.vip/r85hgzug6fmi",
     description: "Ultra HD 4K reels bundle."
   },
@@ -88,7 +88,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1532187863486-abf9dbad1b69?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/mad-scientist-voice-reels.jpg",
     link: "https://filespay.vip/mrpp0p75juje",
     description: "Mad scientist voiceover reels bundle."
   },
@@ -101,7 +101,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1579621970563-ebec7560ff3e?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/money-motivational-reels.jpg",
     link: "https://flezen.com/s/dclksd9bjlnm94k69h60xorsdv8l-6a",
     description: "Money & finance motivational reels bundle."
   },
@@ -114,7 +114,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1488646953014-85cb44e25828?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/travel-reels.jpg",
     link: "https://flezen.com/s/dclksthbjlnm9k7nt1i0sdimitrcyqo",
     description: "Cinematic travel reels bundle."
   },
@@ -127,7 +127,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1499750310107-5fef28a66643?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/1400-motivational-reels.jpg",
     link: "https://flezen.com/s/dclktg1bjlnm95cr298g6qe1977art8",
     description: "1400+ motivational reels pack."
   },
@@ -140,7 +140,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1517245386807-bb43f82c33c4?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/1300-motivational-reels.jpg",
     link: "https://flezen.com/s/dclktv9bjlnm94k69i80t3hntzx5paa",
     description: "1300+ motivational reels pack."
   },
@@ -153,7 +153,7 @@ const DEFAULT_ITEMS = [
     popular: false,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/1000-motivational-reels.jpg",
     link: "https://flezen.com/s/dclkudhbjlnm9j7asr7g_5isq5ufovi",
     description: "1000+ motivational reels pack."
   },
@@ -166,7 +166,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1441974231531-c6227db76b6e?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/nature-reels.jpg",
     link: "https://flezen.com/s/dcll051bjlnm95cr2bs0mfrx1-_lcd4",
     description: "500+ peaceful nature reels pack."
   },
@@ -179,7 +179,7 @@ const DEFAULT_ITEMS = [
     popular: true,
     date: "2026-12-23",
     badge: "Free",
-    photo: "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=600&q=80",
+    photo: "../assets/ai-tech-reels.jpg",
     link: "https://flezen.com/s/dcll0lhbjlnm9ih6078gjajdpooihdi",
     description: "500+ AI & technology reels pack."
   }
